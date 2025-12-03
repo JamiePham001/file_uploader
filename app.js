@@ -1,37 +1,38 @@
 require("dotenv").config();
-const expressSession = require("express-session");
-const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
-const { PrismaClient } = require("@prisma/client");
+const { prisma } = require("./models/prisma.js");
 const express = require("express");
+const app = express();
 const path = require("node:path");
 const passport = require("passport");
-const indexRouter = require("./routes/index.js");
-const queries = require("./models/queries.js");
+const expressSession = require("express-session");
+const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
+const localStrategy = require("passport-local").Strategy;
+const indexRouter = require("./routes/index");
+const queries = require("./models/queries");
+const scripts = require("./public/scripts");
 
-const app = express();
-
-app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
 app.use(
   expressSession({
     cookie: {
       maxAge: 7 * 24 * 60 * 60 * 1000, // ms
     },
-    secret: "a santa at nasa",
+    secret: process.env.SESSION_SECRET,
     resave: true,
     saveUninitialized: true,
-    store: new PrismaSessionStore(new PrismaClient(), {
+    store: new PrismaSessionStore(prisma, {
       checkPeriod: 2 * 60 * 1000, //ms
       dbRecordIdIsSessionId: true,
       dbRecordIdFunction: undefined,
     }),
   })
 );
-
+// Runs when you call passport.authenticate() in the login route
+// verifies user login credentials
 passport.use(
   new localStrategy((username, password, done) => {
     queries
@@ -54,8 +55,10 @@ passport.use(
   })
 );
 
+// stores the user ID into the session when logged in
 passport.serializeUser((user, done) => done(null, user.id));
-
+// runs on every request after login
+// readers the user ID from the session, fetches user from database and attaches to req.user
 passport.deserializeUser(async (id, done) => {
   try {
     const { rows } = await queries.getUserById(id);
@@ -66,7 +69,9 @@ passport.deserializeUser(async (id, done) => {
   }
 });
 
+//  hooks Passport into the request pipeline
 app.use(passport.initialize());
+// integrates with express-session to handle persistent login sessions
 app.use(passport.session());
 
 app.use((req, res, next) => {
@@ -93,5 +98,6 @@ app.listen(3000, (error) => {
   if (error) {
     throw error;
   }
+
   console.log("Server is running on http://localhost:3000");
 });
