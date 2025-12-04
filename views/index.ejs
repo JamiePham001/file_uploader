@@ -6,6 +6,13 @@
     <title>File Drive</title>
   </head>
   <body>
-    <h1>A Place to Store and Share your Files!</h1>
+    <%- include("partials/header") %>
+        <% if (locals.user) { %>
+
+        <div>You're logged in</div>
+
+    <% } else { %>
+        <div>You're not logged in</div>
+    <% } %>
   </body>
 </html>

@@ -1,5 +1,5 @@
 const express = require("express");
-// const passport = require("passport");
+const passport = require("passport");
 const controller = require("../controllers/index.js");
 
 const indexRouter = express.Router();
@@ -11,5 +11,20 @@ const ensureAuthenticated = (req, res, next) => {
 };
 
 indexRouter.get("/", controller.getIndex);
+
+indexRouter.get("/register", controller.getRegister);
+indexRouter.post("/register", controller.postRegister);
+
+indexRouter.get("/logout", ensureAuthenticated, controller.logout);
+
+indexRouter.get("/login", controller.getLogin);
+indexRouter.post(
+  "/login",
+  passport.authenticate("local", {
+    failureRedirect: "/login",
+    successRedirect: "/",
+  }),
+  controller.postLogin
+);
 
 module.exports = indexRouter;

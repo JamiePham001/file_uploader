@@ -1,0 +1,12 @@
+<header>
+    <% if (locals.user) { %>
+
+        <h1>File Uploader</h1>
+        <h1>Welcome, <%= user.username %></h1>
+        <a href="/logout">Logout</a>
+
+    <% } else { %>
+        <h1>File Uploader</h1>
+        <a href="/login">Login</a> | <a href="/register">Register</a>
+    <% } %>
+</header>

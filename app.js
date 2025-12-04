@@ -34,24 +34,24 @@ app.use(
 // Runs when you call passport.authenticate() in the login route
 // verifies user login credentials
 passport.use(
-  new localStrategy((username, password, done) => {
-    queries
-      .getUserByUsername(username)
-      .then((user) => {
-        const userInfo = user.rows[0];
-        if (!userInfo) {
-          return done(null, false, { message: "Incorrect username" });
-        }
+  new localStrategy(async (username, password, done) => {
+    try {
+      const user = await queries.getUserByUsername(username);
 
-        const isValid = scripts.validPassword(password, userInfo.password);
+      if (!user) {
+        return done(null, false, { message: "Incorrect username" });
+      }
 
-        if (isValid) {
-          return done(null, userInfo);
-        } else {
-          return done(null, false, { message: "Incorrect password" });
-        }
-      })
-      .catch((err) => done(err));
+      const isValid = scripts.validPassword(password, user.passwordHash);
+
+      if (isValid) {
+        return done(null, user);
+      } else {
+        return done(null, false, { message: "Incorrect password" });
+      }
+    } catch (err) {
+      return done(err);
+    }
   })
 );
 
@@ -61,8 +61,7 @@ passport.serializeUser((user, done) => done(null, user.id));
 // readers the user ID from the session, fetches user from database and attaches to req.user
 passport.deserializeUser(async (id, done) => {
   try {
-    const { rows } = await queries.getUserById(id);
-    const user = rows[0];
+    const user = await queries.getUserById(id);
     done(null, user);
   } catch (error) {
     done(error);
