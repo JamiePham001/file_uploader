@@ -17,5 +17,11 @@
       <br />
       <button type="submit">Login</button>
     </form>
+    
+    <% if (locals.errors) { %>
+      <div style="color: red; margin-top: 20px;">
+        <p><%= locals.errors %></p>
+      </div>
+    <% } %>
   </body>
 </html>

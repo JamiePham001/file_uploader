@@ -1,0 +1,116 @@
+#upload-trigger:hover {
+  background-color: lightgrey !important;
+}
+
+.folder {
+  background-color: lightgrey;
+  transition: background-color 0.3s ease;
+}
+
+.folder:hover {
+  background-color: rgb(230, 230, 230);
+}
+
+.folder:hover .more-button {
+  background-color: rgb(230, 230, 230);
+}
+
+.more-button,
+.file-button {
+  cursor: pointer;
+  border-radius: 30px;
+  background-color: lightgrey;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0px solid transparent;
+  transition: background-color 0.3s ease;
+}
+
+.newBtn {
+  transition: background-color 0.3s ease;
+}
+
+/* Dropdown button on hover & focus */
+.folder .more-button:hover,
+.folder .more-button:focus,
+.newBtn:hover,
+.newBtn:focus,
+.file-button:hover,
+.file-button:focus {
+  background-color: rgb(184, 184, 184) !important;
+}
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown,
+.newDropdown,
+.file-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content,
+.new-dropdown-content,
+.file-dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  right: 0;
+  top: 100%;
+  z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a,
+.new-dropdown-content a,
+.file-dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover,
+.new-dropdown-content a:hover,
+.file-dropdown-content a:hover,
+.dropdown-content form:hover,
+.file-dropdown-content form:hover {
+  background-color: #ddd;
+}
+
+/* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
+.show,
+.newShow,
+.fileShow,
+.folderShow {
+  display: block;
+}
+
+/* modal close button */
+.close:hover,
+.close:focus,
+.folderClose:hover,
+.folderClose:focus,
+.fileClose:hover,
+.fileClose:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.fileComponent {
+  transition: background-color 0.3s ease;
+  border-radius: 8px;
+}
+
+.fileComponent:hover {
+  position: relative;
+  background-color: rgb(240, 240, 240);
+}

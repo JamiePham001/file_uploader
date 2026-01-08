@@ -40,17 +40,31 @@ model folder {
 
   @@index([parentId])
   @@index([ownerId])
+  shareLinks ShareLink[]
 }
 
 model file {
   id        Int      @id @default(autoincrement())
   name      String
-  path      String
-  folderId  Int      
+  uid       String
+  folderId  Int?      
   ownerId   Int      
   owner     User     @relation(fields: [ownerId], references: [id])
   createdAt DateTime @default(now())
+  size      Int      @default(0)
+  cloudData Json   @default("[]")
 
   @@index([folderId])
   @@index([ownerId])
+}
+
+model ShareLink {
+  id          String      @id @default(uuid())
+  folderId    Int
+  folder      folder    @relation(fields: [folderId], references: [id])
+  createdBy   Int
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([folderId])
 }

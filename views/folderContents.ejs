@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= folderName %></title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+  <body 
+    style="width: 1400px; margin: auto; min-height: 100vh; display: flex; flex-direction: column;" data-current-folder-id="<%= currentFolderId %>" 
+  >
+    <%- include("partials/header") %>
+    <button onclick="history.back()" style="align-self: flex-start">
+      back
+    </button>
+    
+      <% if (locals.user) { %>
+
+        <%- include("partials/uploadBtn") %>
+
+        <section style="display: flex; gap: 1rem; font-size: 25px;">
+          <% folderPath.forEach(folder => { %>
+            <% if (folder === null) { %>
+              <a href="/">My Drive</a>
+            <% } else { %>
+                <div>></div>
+              <a href="/folder/<%= folder.id %>"><%= folder.name %></a>
+            <% } %>
+          <% }); %>
+        </section>
+
+        <section id="folderContainer" style="display: flex; width: 100%; gap: 1rem; padding-top: 2rem;">
+            <%- include("partials/folderComponent")  %>
+        </section>
+
+        <% if (files.length > 0) { %>
+        <section id="fileContainer" style="display: flex; width: 100%; flex: 1; justify-content: flex-start; column-gap: 10px; flex-wrap: wrap; align-content: flex-start;"> 
+          <!-- Create an if statement to check for folder id. The index folder should be null -->
+           <% if (locals.files) { %>
+            <% if (locals.files.folderId == null) { %>
+              <%- include("partials/fileComponent") %>
+              <% } %>
+            <% } %>
+        </section>
+        <% } else {%>
+            <div style="margin-top: 50px; font-size: 24px; color: #555;">You have no files. Upload some files to get started.</div>
+        <% } %>
+
+        <script src="/htmlScripts.js"></script>
+    <% } else { %>
+        <div>You're not logged in</div>
+    <% } %>
+    
+  </body>
+</html>

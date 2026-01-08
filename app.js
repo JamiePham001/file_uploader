@@ -8,12 +8,15 @@ const expressSession = require("express-session");
 const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const localStrategy = require("passport-local").Strategy;
 const indexRouter = require("./routes/index");
+const multerRouter = require("./routes/multer");
+const folderRouter = require("./routes/folders");
 const queries = require("./models/queries");
 const scripts = require("./public/scripts");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(
@@ -81,6 +84,14 @@ app.use((req, res, next) => {
 });
 
 app.use("/", indexRouter);
+app.use("/upload", multerRouter);
+app.use("/folder", folderRouter);
+
+// Separate error handler (optional, add at the end)
+multerRouter.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send("Upload failed");
+});
 
 app.use((req, res, next) => {
   const err = new Error("Not Found");

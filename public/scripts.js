@@ -1,4 +1,5 @@
 var crypto = require("crypto");
+const queries = require("../models/queries");
 
 exports.validPassword = (password, dbValue) => {
   const [dbHash, salt] = dbValue.split(":");
@@ -33,4 +34,22 @@ exports.timeAgo = (date) => {
     if (count >= 1) return `${count} ${unit}${count > 1 ? "s" : ""} ago`;
   }
   return "just now";
+};
+
+// implement a recursive function to get the full path of a folder
+exports.folderPath = async (array, folderId) => {
+  if (folderId === null) {
+    array.unshift(null);
+    return array;
+  }
+
+  const folder = await queries.getFolderById(folderId);
+  array.unshift(folder);
+
+  if (folder.parentId === null) {
+    array.unshift(null);
+    return array;
+  } else {
+    return await exports.folderPath(array, folder.parentId);
+  }
 };

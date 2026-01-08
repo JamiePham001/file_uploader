@@ -1,9 +1,12 @@
-<header>
+<header style="display: flex; justify-content: space-between; align-items: center;">
     <% if (locals.user) { %>
 
         <h1>File Uploader</h1>
-        <h1>Welcome, <%= user.username %></h1>
-        <a href="/logout">Logout</a>
+        <div style="text-align: right;">
+            <h1><%= user.username %></h1>
+            <a href="/logout">Logout</a>
+        </div>
+
 
     <% } else { %>
         <h1>File Uploader</h1>
