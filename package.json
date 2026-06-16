@@ -4,6 +4,9 @@
   "description": "Google Drive-like application",
   "main": "index.js",
   "scripts": {
+    "start": "node app.js",
+    "build": "prisma generate",
+    "postinstall": "prisma generate",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -32,10 +35,10 @@
     "multer": "^2.0.2",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "prisma": "^7.0.1"
   },
   "devDependencies": {
-    "prisma": "^7.0.1",
     "supabase": "^2.106.0"
   }
 }
