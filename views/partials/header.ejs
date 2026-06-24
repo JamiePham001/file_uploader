@@ -1,15 +1,18 @@
-<header style="display: flex; justify-content: space-between; align-items: center;">
-    <% if (locals.user) { %>
+<header class="site-header">
+    <a href="/" class="brand-link">
+        <h1 class="brand-title">File Uploader</h1>
+    </a>
 
-        <h1>File Uploader</h1>
-        <div style="text-align: right;">
-            <h1><%= user.username %></h1>
+    <% if (locals.user) { %>
+        <div class="header-actions">
+            <p class="user-pill"><%= user.username %></p>
             <a href="/logout">Logout</a>
         </div>
-
-
     <% } else { %>
-        <h1>File Uploader</h1>
-        <a href="/login">Login</a> | <a href="/register">Register</a>
+        <div class="top-links">
+            <a href="/login">Login</a>
+            <span class="divider">/</span>
+            <a href="/register">Register</a>
+        </div>
     <% } %>
 </header>

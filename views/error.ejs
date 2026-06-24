@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Error</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <h1>Error <%= error.status || 500 %></h1>
-  <p><%= error.message %></p>
-  <% if (error.stack) { %>
-    <pre><%= error.stack %></pre>
-  <% } %>
+  <main class="error-shell">
+    <h1 class="error-title">Error <%= error.status || 500 %></h1>
+    <p><%= error.message %></p>
+    <% if (error.stack) { %>
+      <pre class="stacktrace"><%= error.stack %></pre>
+    <% } %>
+    <a href="/">Back to Home</a>
+  </main>
 </body>
 </html>

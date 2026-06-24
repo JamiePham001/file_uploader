@@ -1,91 +1,236 @@
-#upload-trigger:hover {
-  background-color: lightgrey !important;
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700&display=swap");
+
+:root {
+  --bg-1: #fff8ef;
+  --bg-2: #f3f8ff;
+  --bg-3: #ebf7ee;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: #ffffff;
+  --text: #1c2420;
+  --text-soft: #5f6d65;
+  --primary: #0f766e;
+  --primary-strong: #0a4f4a;
+  --accent: #e56b2f;
+  --accent-soft: #ffe7da;
+  --border: rgba(14, 33, 28, 0.12);
+  --shadow-lg: 0 24px 80px rgba(26, 35, 53, 0.17);
+  --shadow-md: 0 12px 30px rgba(32, 34, 52, 0.12);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
 }
 
-.folder {
-  background-color: lightgrey;
-  transition: background-color 0.3s ease;
+* {
+  box-sizing: border-box;
 }
 
-.folder:hover {
-  background-color: rgb(230, 230, 230);
+html,
+body {
+  min-height: 100%;
 }
 
-.folder:hover .more-button {
-  background-color: rgb(230, 230, 230);
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1400px 800px at -8% -10%, #ffe7c3 0%, transparent 55%),
+    radial-gradient(1100px 650px at 110% -18%, #d9f3ff 0%, transparent 52%),
+    linear-gradient(125deg, var(--bg-1), var(--bg-2) 56%, var(--bg-3));
 }
 
-.more-button,
-.file-button {
-  cursor: pointer;
-  border-radius: 30px;
-  background-color: lightgrey;
-  height: 30px;
-  width: 30px;
+a {
+  color: var(--primary-strong);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 1.25rem auto 2.25rem;
+  min-height: calc(100vh - 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.1rem;
+  border-radius: 28px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-lg);
+  animation: shell-enter 520ms ease-out;
+}
+
+@keyframes shell-enter {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 250, 244, 0.9)
+  );
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.brand-link {
+  text-decoration: none;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  letter-spacing: -0.03em;
+  color: var(--primary-strong);
+}
+
+.header-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0px solid transparent;
-  transition: background-color 0.3s ease;
+  gap: 0.9rem;
 }
 
-.newBtn {
-  transition: background-color 0.3s ease;
+.user-pill {
+  margin: 0;
+  padding: 0.44rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #8f3203;
+  font-weight: 600;
 }
 
-/* Dropdown button on hover & focus */
-.folder .more-button:hover,
-.folder .more-button:focus,
-.newBtn:hover,
-.newBtn:focus,
-.file-button:hover,
-.file-button:focus {
-  background-color: rgb(184, 184, 184) !important;
+.top-links {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
 }
 
-/* The container <div> - needed to position the dropdown content */
-.dropdown,
+.top-links .divider {
+  color: var(--text-soft);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.2rem;
+}
+
+.is-hidden {
+  display: none;
+}
+
 .newDropdown,
+.dropdown,
 .file-dropdown {
   position: relative;
   display: inline-block;
 }
 
-/* Dropdown Content (Hidden by Default) */
+.newBtn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: white;
+  background: linear-gradient(130deg, var(--primary), #218f84);
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.32);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.newBtn:hover,
+.newBtn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 24px rgba(15, 118, 110, 0.4);
+}
+
+.more-button,
+.file-button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #e7edf3;
+  transition: background-color 160ms ease;
+}
+
+.folder .more-button:hover,
+.folder .more-button:focus,
+.file-button:hover,
+.file-button:focus {
+  background: #d2dde8;
+}
+
 .dropdown-content,
 .new-dropdown-content,
 .file-dropdown-content {
   display: none;
   position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
   right: 0;
-  top: 100%;
-  z-index: 1;
+  top: calc(100% + 0.35rem);
+  min-width: 175px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  z-index: 20;
 }
 
-/* Links inside the dropdown */
 .dropdown-content a,
 .new-dropdown-content a,
-.file-dropdown-content a {
-  color: black;
-  padding: 12px 16px;
-  text-decoration: none;
+.file-dropdown-content a,
+.dropdown-content button,
+.file-dropdown-content button {
   display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--text);
+  padding: 0.72rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
 }
 
-/* Change color of dropdown links on hover */
 .dropdown-content a:hover,
 .new-dropdown-content a:hover,
 .file-dropdown-content a:hover,
-.dropdown-content form:hover,
-.file-dropdown-content form:hover {
-  background-color: #ddd;
+.dropdown-content button:hover,
+.file-dropdown-content button:hover {
+  background: #f0f4f9;
 }
 
-/* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
+#upload-trigger:hover {
+  background: #f0f4f9 !important;
+}
+
 .show,
 .newShow,
 .fileShow,
@@ -93,24 +238,374 @@
   display: block;
 }
 
-/* modal close button */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 0.1rem 0.2rem;
+  font-size: 1.02rem;
+}
+
+.crumb-separator {
+  color: var(--text-soft);
+}
+
+.panel-title {
+  margin: 0;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+}
+
+.back-btn {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--primary-strong);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.48rem 0.84rem;
+  cursor: pointer;
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+.folder {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 74px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(246, 249, 255, 0.95)
+  );
+  box-shadow: 0 6px 16px rgba(40, 49, 73, 0.08);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.folder:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(40, 49, 73, 0.13);
+}
+
+.folder-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-right: 3.6rem;
+  text-decoration: none;
+}
+
+.folder-icon {
+  width: 2.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.folder-name {
+  padding-left: 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #2a2f34;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder .dropdown {
+  margin-left: auto;
+  z-index: 2;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+
+.file-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  width: 100%;
+  padding: 0.7rem 0.55rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.66);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.fileComponent:hover,
+.file-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(15, 118, 110, 0.22);
+  box-shadow: 0 10px 22px rgba(30, 46, 66, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.file-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.file-name {
+  text-align: left;
+  max-width: 100px;
+  line-height: 1.35;
+  min-height: 2.4em;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #2f3b36;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.file-icon-wrap {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(61, 79, 99, 0.25);
+  text-align: center;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.auth-shell,
+.details-shell,
+.error-shell {
+  width: min(520px, calc(100% - 1.5rem));
+  margin: 2.8rem auto;
+  padding: 1.6rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.details-shell {
+  width: min(620px, calc(100% - 1.5rem));
+}
+
+.auth-title,
+.details-title,
+.error-title {
+  margin: 0 0 0.75rem;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.form-grid label {
+  font-weight: 600;
+  color: #34433b;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  border: 1px solid rgba(60, 76, 94, 0.25);
+  border-radius: 10px;
+  padding: 0.62rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: #ffffff;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+  border-color: var(--primary);
+}
+
+.btn,
+button[type="submit"],
+.secondary-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.62rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn,
+button[type="submit"] {
+  color: white;
+  background: linear-gradient(130deg, var(--primary), #238b81);
+}
+
+.secondary-btn {
+  color: #2f3b45;
+  border: 1px solid var(--border);
+  background: #f2f5f9;
+}
+
+.error-text {
+  margin-top: 0.95rem;
+  color: #a11220;
+  font-weight: 600;
+}
+
+.file-details-grid {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.folder-heading {
+  margin: 0.2rem 0;
+}
+
+.modal,
+.file-modal,
+.share-modal {
+  display: none;
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  padding: 1rem;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content,
+.update-folder-form,
+.update-file-form,
+.move-file-form,
+.share-folder-window {
+  margin: 9vh auto;
+  width: min(500px, calc(100% - 1rem));
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: var(--shadow-lg);
+  padding: 1rem;
+}
+
+.update-folder-form,
+.update-file-form,
+.modal-content {
+  width: min(360px, calc(100% - 1rem));
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.modal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.close,
+.folderClose,
+.fileClose,
+.shareClose {
+  color: #85939f;
+  font-size: 1.85rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .close:hover,
 .close:focus,
 .folderClose:hover,
 .folderClose:focus,
 .fileClose:hover,
-.fileClose:focus {
-  color: black;
+.fileClose:focus,
+.shareClose:hover,
+.shareClose:focus {
+  color: #1d2f3e;
   text-decoration: none;
-  cursor: pointer;
 }
 
-.fileComponent {
-  transition: background-color 0.3s ease;
-  border-radius: 8px;
+.stacktrace {
+  max-height: 320px;
+  overflow: auto;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: #f6f8fc;
+  border: 1px solid #e1e8f1;
+  color: #2b3a4f;
+  font-size: 0.82rem;
 }
 
-.fileComponent:hover {
-  position: relative;
-  background-color: rgb(240, 240, 240);
+@media (max-width: 900px) {
+  .page-shell {
+    width: calc(100% - 0.9rem);
+    margin: 0.45rem auto 1rem;
+    border-radius: 20px;
+    padding: 0.85rem;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .folder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .file-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
 }

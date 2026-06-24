@@ -7,21 +7,21 @@
     <link rel="stylesheet" href="/styles.css" />
 </head>
   <body 
-    style="width: 1400px; margin: auto; min-height: 100vh; display: flex; flex-direction: column;" 
+    class="page-shell" 
   >
     <%- include("partials/header") %>
 
-    <h2>Folder: <%= folder.name %></h2>
+    <h2 class="panel-title folder-heading">Folder: <%= folder.name %></h2>
 
     <% if (files.length > 0) { %>
-    <section id="fileContainer" style="display: flex; width: 100%; flex: 1; justify-content: flex-start; column-gap: 10px; flex-wrap: wrap; align-content: flex-start;"> 
+    <section id="fileContainer" class="file-grid"> 
         <!-- Create an if statement to check for folder id. The index folder should be null -->
         <% if (locals.files) { %>
             <%- include("partials/fileShareComp") %>
         <% } %>
     </section>
     <% } else {%>
-        <div style="margin-top: 50px; font-size: 24px; color: #555;">There are no files</div>
+      <div class="empty-state">There are no files</div>
     <% } %>
 
     <script src="/shareScripts.js"></script>

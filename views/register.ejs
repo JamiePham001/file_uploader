@@ -4,26 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <h3>Register account</h3>
-    <a href="/">home</a>
-    <form action="/register" method="post">
-      <label for="username">Username:</label>
-      <input type="text" name="username" required />
-      <br />
-      <label for="password">Password:</label>
-      <input type="password" name="password" required />
-      <br />
+    <main class="auth-shell">
+    <h1 class="auth-title">Register account</h1>
+    <a href="/">Home</a>
+    <form action="/register" method="post" class="form-grid">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required />
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
       <button type="submit">Register</button>
     </form>
 
     <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
-      <div style="color: red; margin-top: 20px;">
+      <div class="error-text">
         <% errors.forEach(error => { %>
           <p><%= error.msg %></p>
         <% }); %>
       </div>
       <% } %>
+    </main>
   </body>
 </html>
